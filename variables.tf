@@ -8,11 +8,16 @@ Required:
     - resource_group_name
 Optional:
     - email_password
-    - email_password_key_vault_id (alternative to email_password - read from Key Vault instead)
-    - email_password_key_vault_secret_name (alternative to email_password - read from Key Vault instead)
+    - email_password_key_vault_id (with email_password_key_vault_secret_name, reads email_password from Key Vault instead)
+    - email_password_key_vault_secret_name (with email_password_key_vault_id, reads email_password from Key Vault instead)
     - magic_code
-    - magic_code_key_vault_id (alternative to magic_code - read from Key Vault instead)
-    - magic_code_key_vault_secret_name (alternative to magic_code - read from Key Vault instead)
+    - magic_code_key_vault_id (with magic_code_key_vault_secret_name, reads magic_code from Key Vault instead)
+    - magic_code_key_vault_secret_name (with magic_code_key_vault_id, reads magic_code from Key Vault instead)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -26,6 +31,12 @@ EOT
     magic_code                           = optional(string)
     magic_code_key_vault_id              = optional(string)
     magic_code_key_vault_secret_name     = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

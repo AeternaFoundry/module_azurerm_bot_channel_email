@@ -17,5 +17,15 @@ resource "azurerm_bot_channel_email" "bot_channel_emails" {
   resource_group_name = each.value.resource_group_name
   email_password      = each.value.email_password != null ? each.value.email_password : try(data.azurerm_key_vault_secret.email_password[each.key].value, null)
   magic_code          = each.value.magic_code != null ? each.value.magic_code : try(data.azurerm_key_vault_secret.magic_code[each.key].value, null)
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
